@@ -24,7 +24,7 @@ export class TaskUi {
     const cantidad = this.manager.obtenerPendientes().length;
     this.pendientes.textContent = `Tareas pendientes: ${cantidad}`;
 
-    this.mansajeVacio.classList.toggle(
+    this.mensajeVacio.classList.toggle(
       "oculto",
       this.manager.tareas.length > 0,
     );

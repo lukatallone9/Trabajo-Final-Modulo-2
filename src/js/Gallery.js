@@ -12,7 +12,7 @@ export class Gallery {
         imagen: "img/iguazu.jpg",
       },
       {
-        nombre: "jujuy",
+        nombre: "Jujuy",
         descripcion: "quebradas y cerros de colores.",
         imagen: "img/jujuy.jpg",
       },
