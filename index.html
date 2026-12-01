@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Próximo Viaje</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    <header class="encabezado">
+      <p class="logo">Mi Próximo Viaje</p>
+      <nav aria-label="Principal">
+        <a href="#destinos">Destinos</a>
+        <a href="#valija">Mi valija</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h1>Planificá tu viaje</h1>
+        <p>Elegí un destino y armá la lista de cosas para llevar.</p>
+      </section>
+
+      <!-- GALERÍA DE IMÁGENES -->
+      <section id="destinos" class="galeria">
+        <h2>Destinos</h2>
+
+        <figure class="visor">
+          <img
+            id="imagen-principal"
+            src="img/bariloche.jpg"
+            alt="Lago y bosques en Bariloche"
+          />
+          <figcaption>
+            <strong id="nombre-destino">Bariloche</strong>:
+            <span id="descripcion-destino">lagos, bosques y montañas.</span>
+          </figcaption>
+        </figure>
+
+        <div class="miniaturas">
+          <button type="button" class="miniatura activa" data-indice="0">
+            <img src="img/bariloche.jpg" alt="" />
+            <span>Bariloche</span>
+          </button>
+          <button type="button" class="miniatura" data-indice="1">
+            <img src="img/iguazu.jpg" alt="" />
+            <span>Iguazú</span>
+          </button>
+          <button type="button" class="miniatura" data-indice="2">
+            <img src="img/jujuy.jpg" alt="" />
+            <span>Jujuy</span>
+          </button>
+          <button type="button" class="miniatura" data-indice="3">
+            <img src="img/mendoza.jpg" alt="" />
+            <span>Mendoza</span>
+          </button>
+          <button type="button" class="miniatura" data-indice="4">
+            <img src="img/ushuaia.jpg" alt="" />
+            <span>Ushuaia</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- LISTA DE TAREAS -->
+      <section id="valija" class="valija">
+        <div class="valija-titulo">
+          <h2>Mi valija</h2>
+          <p id="contador-tareas" aria-live="polite"></p>
+        </div>
+
+        <form id="formulario-tarea">
+          <input
+            type="text"
+            id="input-tarea"
+            placeholder="Ej: guardar el pasaporte"
+            aria-label="Nueva tarea"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-agregar">Agregar</button>
+        </form>
+
+        <p id="mensaje-vacio" class="mensaje-vacio">Todavía no hay tareas.</p>
+
+        <ul id="lista-tareas"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>Trabajo Final · Módulo 2 · Introducción a JavaScript</p>
+    </footer>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

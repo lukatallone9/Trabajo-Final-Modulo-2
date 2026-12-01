@@ -1,0 +1,350 @@
+/* ---------- Variables y base ---------- */
+:root {
+  --verde: #0d4f53;
+  --naranja: #b4501a;
+  --naranja-oscuro: #8f3d0c;
+  --texto: #14282f;
+  --texto-suave: #425a61;
+  --fondo: #f3f6f5;
+  --blanco: #ffffff;
+  --rojo: #9b1c1c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+.logo {
+  font-family: "Space Grotesk", sans-serif;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.75rem;
+}
+h2 {
+  font-size: 1.875rem;
+}
+
+/* La usaremos desde JavaScript para ocultar elementos */
+.oculto {
+  display: none;
+}
+
+/* ---------- Encabezado y navegación ---------- */
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 6%;
+  background: var(--verde);
+  color: var(--blanco);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  gap: 2rem;
+}
+
+nav a {
+  color: var(--blanco);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+nav a:hover {
+  color: #ffc27a;
+  border-color: #ffc27a;
+}
+
+/* ---------- Contenido ---------- */
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.intro p {
+  margin-top: 0.5rem;
+  font-size: 1.125rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Galería ---------- */
+.galeria {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.visor {
+  background: var(--blanco);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.visor img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: opacity 0.3s;
+}
+
+.visor figcaption {
+  padding: 1rem 1.5rem;
+  font-size: 1.125rem;
+}
+
+.miniaturas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.miniatura {
+  background: var(--blanco);
+  border: 3px solid var(--blanco);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+
+.miniatura:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(20, 40, 47, 0.2);
+}
+
+/* Miniatura seleccionada */
+.miniatura.activa {
+  border-color: var(--naranja);
+}
+
+.miniatura img {
+  display: block;
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+}
+
+.miniatura span {
+  display: block;
+  padding: 0.6rem;
+}
+
+/* ---------- Lista de tareas ---------- */
+.valija {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: var(--blanco);
+  border-radius: 16px;
+}
+
+.valija-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+#contador-tareas {
+  font-weight: 600;
+  color: var(--verde);
+}
+
+#formulario-tarea {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+#input-tarea {
+  flex: 1 1 240px;
+  min-height: 48px;
+  padding: 0 1rem;
+  font: inherit;
+  border: 2px solid #6b858c;
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+
+#input-tarea:focus {
+  border-color: var(--verde);
+}
+
+.btn-agregar {
+  min-height: 48px;
+  padding: 0 1.75rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--blanco);
+  background: var(--naranja);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    transform 0.25s;
+}
+
+.btn-agregar:hover {
+  background: var(--naranja-oscuro);
+  transform: translateY(-2px);
+}
+
+.mensaje-vacio {
+  padding: 2rem;
+  border: 2px dashed #b9cbce;
+  border-radius: 10px;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+#lista-tareas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Estos estilos se aplican a las tareas que crea JavaScript */
+.tarea {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--fondo);
+  border-radius: 10px;
+  transition: background-color 0.2s;
+}
+
+.tarea:hover {
+  background: #e8f1f0;
+}
+
+.tarea label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 44px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.tarea input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--verde);
+}
+
+.tarea.completada span {
+  text-decoration: line-through;
+  color: #546a70;
+}
+
+.btn-editar {
+  min-height: 44px;
+  padding: 0 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--verde);
+  background: var(--blanco);
+  border: 2px solid var(--verde);
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.btn-editar:hover {
+  background: var(--verde);
+  color: var(--blanco);
+}
+
+.btn-eliminar {
+  min-height: 44px;
+  padding: 0 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--rojo);
+  background: var(--blanco);
+  border: 2px solid var(--rojo);
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.btn-eliminar:hover {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+/* ---------- Pie de página ---------- */
+footer {
+  padding: 1.5rem;
+  background: var(--texto);
+  color: var(--blanco);
+  text-align: center;
+}
+
+/* ---------- Celulares ---------- */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2rem;
+  }
+  .valija {
+    padding: 1.25rem;
+  }
+  .miniaturas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mientras la lista no tenga tareas, no ocupa espacio */
+#lista-tareas:empty {
+  display: none;
+}
