@@ -7,7 +7,7 @@ export class TaskUi {
     this.btnAgregar = document.querySelector(".btn-agregar");
     this.tareaEditando = null;
     this.pendientes = document.getElementById("contador-tareas");
-    this.mansajeVacio = document.getElementById("mensaje-vacio");
+    this.mensajeVacio = document.getElementById("mensaje-vacio");
 
     this.formulario.addEventListener("submit", (evento) => {
       evento.preventDefault();

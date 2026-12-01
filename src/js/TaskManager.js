@@ -32,7 +32,7 @@ export class TaskManager {
     const tarea = this.buscarPorId(id);
 
     if (!tarea) {
-      throw new Error("No se encontro la tarea con id ${id}");
+      throw new Error(`No se encontro la tarea con id ${id}`);
     }
 
     tarea.nombre = nombre;
